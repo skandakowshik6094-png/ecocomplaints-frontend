@@ -1,3 +1,4 @@
+import smsNotice from '../smsNotice';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
@@ -10,7 +11,7 @@ const ForgotPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [smsStatus, setSmsStatus] = useState('');
 
   // Step 1: Send OTP
   const handleSendOTP = async (e) => {
@@ -18,8 +19,7 @@ const ForgotPassword = () => {
     setLoading(true);
     setError('');
     try {
-      const { data } = await api.post('/password/forgot-password', { email });
-      setMessage(data.message);
+      await api.post('/password/forgot-password', { email });
       setStep(2);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to send OTP');
@@ -33,8 +33,7 @@ const ForgotPassword = () => {
     setLoading(true);
     setError('');
     try {
-      const { data } = await api.post('/password/verify-otp', { email, otp });
-      setMessage(data.message);
+      await api.post('/password/verify-otp', { email, otp });
       setStep(3);
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid OTP');
@@ -57,7 +56,7 @@ const ForgotPassword = () => {
     setError('');
     try {
       const { data } = await api.post('/password/reset-password', { email, otp, newPassword });
-      setMessage(data.message);
+      setSmsStatus(data.smsStatus);
       setStep(4);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to reset password');
@@ -120,7 +119,7 @@ const ForgotPassword = () => {
                   type='email' placeholder='Enter your registered email'
                   value={email} onChange={e => setEmail(e.target.value)} required />
               </div>
-              <p className='text-xs text-gray-400'>We will send a 6-digit OTP to this email address.</p>
+              <p className='text-xs text-gray-400'>We’ll email your 6-digit OTP. After a successful reset, we’ll also try to send an SMS alert to your registered mobile number.</p>
               <button className='bg-green-600 hover:bg-green-700 text-white p-3 rounded-xl font-semibold transition-all shadow-md disabled:opacity-60'
                 disabled={loading}>
                 {loading ? '⏳ Sending OTP...' : '📨 Send OTP →'}
@@ -185,7 +184,8 @@ const ForgotPassword = () => {
             <div className='text-center py-4'>
               <div className='text-6xl mb-4'>🎉</div>
               <h3 className='text-xl font-bold text-green-700 mb-2'>Password Reset!</h3>
-              <p className='text-gray-500 text-sm mb-6'>Your password has been successfully changed. You can now login with your new password.</p>
+              <p className='text-gray-500 text-sm mb-6'>Your password has been successfully changed. You can now log in with your new password.</p>
+              <p className="mb-5 text-sm text-gray-600">{smsNotice(smsStatus)}</p>
               <Link to='/login'
                 className='bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-xl font-semibold transition-all shadow-md inline-block'>
                 Go to Login →

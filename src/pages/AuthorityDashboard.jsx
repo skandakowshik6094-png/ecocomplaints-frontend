@@ -1,3 +1,4 @@
+import smsNotice from '../smsNotice';
 import ComplaintPhoto from '../components/ComplaintPhoto';
 import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
@@ -67,11 +68,12 @@ const AuthorityDashboard = () => {
     if (!deadline) return alert('Please set a deadline first');
 
     try {
-      const { data } = await api.put(`/authority/assign/${complaintId}`, {
+      const { data: result } = await api.put(`/authority/assign/${complaintId}`, {
         workerId,
         deadline,
       });
 
+      const data = result.complaint;
       setComplaints(prev =>
         prev.map(c => c._id === complaintId ? data : c)
       );
@@ -86,7 +88,7 @@ const AuthorityDashboard = () => {
         [complaintId]: deadline
       }));
 
-      alert('Worker assigned and notified successfully');
+      alert(result.message + ' ' + smsNotice(result.smsStatus));
     } catch (error) {
       alert(
         error.response?.data?.message ||
