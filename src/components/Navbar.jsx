@@ -1,4 +1,3 @@
-import ProfilePhoto from './ProfilePhoto';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,7 +16,6 @@ const Navbar = () => {
       <div className="nav-actions">
         {user ? <>
           <Link onClick={() => window.scrollTo(0, 0)} to={user.role === 'authority' ? '/authority' : '/dashboard'}>Dashboard</Link>
-          <ProfilePhoto />
           <button onClick={handleLogout}>Logout</button>
         </> : (
           <>

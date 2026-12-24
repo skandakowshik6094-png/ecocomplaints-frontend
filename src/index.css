@@ -202,9 +202,9 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   background: linear-gradient(90deg,#062d20 0%,#093f2beb 24%,#1139218c 48%,transparent 80%);
 }
 .hero-copy { position: relative; z-index: 1; width: fit-content; max-width: 67%; padding: clamp(28px,2.6vw,72px); overflow-wrap: anywhere; }
-.hero-copy span { font-weight: 650; text-transform: uppercase; letter-spacing: .17em; font-size: max(12px,.83vw); color: #cdf397; }
+.hero-copy > span { font-weight: 650; text-transform: uppercase; letter-spacing: .17em; font-size: max(12px,.83vw); color: #cdf397; }
 .hero-copy h1 { font-size: clamp(32px,3.25vw,78px); font-weight: 740; letter-spacing: -.04em; line-height: 1.1; margin: 9px 0; }
-.hero-copy p, .dash-tabs button, .metrics dt { font-size: clamp(16px,1.15vw,26px); }
+.hero-copy > p, .dash-tabs button, .metrics dt { font-size: clamp(16px,1.15vw,26px); }
 .hero-copy a, .page-heading > button {
   background: #dcf69d; color: #103821; display: inline-flex; align-items: center; gap: 9px;
   border-radius: 12px; padding: .8em 1.35em; font-size: max(16px,1vw); font-weight: 650; transition: .2s;
@@ -311,7 +311,7 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   height: 40px;
 }
 .profile-preview { width: 80px; height: 80px; flex: none; }
-.profile-trigger:hover, .profile-preview:hover { box-shadow: 0 0 0 4px #bedda566; }
+.citizen-photo:hover .profile-trigger, .profile-preview:hover { box-shadow: 0 0 0 4px #bedda566; }
 :is(.profile-trigger,.profile-preview) img { width: 100%; height: 100%; border-radius: 50%; }
 :is(.profile-trigger,.profile-preview) .lucide-camera {
   position: absolute;
@@ -322,7 +322,25 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   background: var(--forest);
   border-radius: 50%;
 }
-@media (max-width: 740px) {
-  .profile-trigger { width: 33px; height: 33px; }
-  .site-nav:has(.profile-trigger) { padding-block: 6px; }
+.citizen-photo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: white;
+  font-weight: 600;
+  font-size: clamp(15px, 1vw, 21px);
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
+.citizen-photo:hover { color: #dcf69d; }
+.citizen-photo:focus-visible { outline-color: #dcf69d; }
+.citizen-photo .profile-trigger {
+  width: clamp(60px, 5vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  border-color: white;
+  font-size: 1.6em;
+}
+.hero-copy dialog { pointer-events: auto; }

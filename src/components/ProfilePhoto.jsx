@@ -89,13 +89,16 @@ export default function ProfilePhoto() {
 
   return (
     <>
-      <button className="profile-trigger" aria-label="Edit profile photo" title="Edit profile photo" onClick={() => {
+      <button className="citizen-photo" type="button" onClick={() => {
         setError('');
         setPhoto(user.photo || '');
         dialog.current.showModal();
       }}>
-        {user.photo ? <img src={user.photo} alt="" /> : user.name?.trim()[0]?.toUpperCase() || <UserRound size={18} />}
-        <Camera size={17} />
+        <span className="profile-trigger">
+          {user.photo ? <img src={user.photo} alt="" /> : user.name?.trim()[0]?.toUpperCase() || <UserRound size={18} />}
+          <Camera size={22} />
+        </span>
+        {user.photo ? 'Edit profile photo' : 'Add profile photo'}
       </button>
       <dialog ref={dialog} aria-labelledby="profile-title" className="m-auto rounded-3xl p-6 w-96 backdrop:bg-black/50"
         onCancel={event => { if (saving || busy) event.preventDefault(); }}>

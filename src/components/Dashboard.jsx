@@ -4,11 +4,12 @@ import {
 } from 'lucide-react';
 import ParkScene from './ParkScene';
 
-export function DashboardHero({ authority, name }) {
+export function DashboardHero({ authority, name, children }) {
   return (
     <header className="dash-hero">
       <ParkScene />
       <div className="hero-copy">
+        {children}
         <span>{authority ? 'Authority portal' : 'Citizen dashboard'}</span>
         <h1>{authority ? 'Authority Dashboard' : 'Welcome back, ' + (name || 'Citizen')}</h1>
         <p>{authority ? 'Review reports, assign workers and track resolutions.' : 'Report local issues and follow their progress.'}</p>

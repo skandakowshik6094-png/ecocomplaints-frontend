@@ -1,4 +1,5 @@
 import ComplaintPhoto from '../components/ComplaintPhoto';
+import ProfilePhoto from '../components/ProfilePhoto';
 import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -151,7 +152,9 @@ const UserDashboard = () => {
     <div className='min-h-screen bg-gradient-to-br from-green-50 to-emerald-50'>
       <div className='workspace'>
 
-        <DashboardHero name={user?.name} />
+        <DashboardHero name={user?.name}>
+          {user?.role === 'user' && <ProfilePhoto />}
+        </DashboardHero>
 
         <DashboardTabs active={activeTab} select={setActiveTab} />
         {activeTab === 'dashboard' && (
