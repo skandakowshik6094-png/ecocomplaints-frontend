@@ -52,7 +52,6 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
 .welcome h1 { font-size: 3.8vw; font-weight: 800; line-height: 1.04; letter-spacing: -.032em; }
 .welcome h1::after { content: ""; display: block; width: 48px; height: 4px; border-radius: 5px; background: #487a30; margin: 16px 0 11px; }
 .welcome p { font-size: 1.76vw; line-height: 1.23; max-width: 92%; color: #29352b; }
-.park { aspect-ratio: 2.47; border-radius: 30px; overflow: hidden; margin-left: 2%; transform: skewX(-7deg); }
 .home h2 { text-align: center; font-size: clamp(24px,2.55vw,62px); font-weight: 780; letter-spacing: -.025em; margin: clamp(15px,2.6vh,32px) 0; line-height: 1.2; }
 .choices { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.35vw; }
 .choice {
@@ -121,7 +120,6 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   .welcome::before { display: none; }
   .welcome h1 { font-size: min(8.55vw,44px); }
   .welcome p { font-size: 17px; max-width: 100%; }
-  .park { margin: 0; transform: none; border-radius: 18px; }
   .home h2 { font-size: min(6vw,26px); margin: 22px 0 16px; }
   .choice-intro { flex-direction: row; }
   .choice { padding: 20px; font-size: 15px; }
@@ -136,14 +134,12 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
 /* Panoramic scenes */
 .scene { position: absolute; inset: 0; overflow: hidden; background: #16412c; }
 .scene img { width: 100%; height: 100%; object-fit: cover; }
-.park .scene { inset: 0 -3%; transform: skewX(7deg); }
-.scene button {
+.scene button, .portal-film button {
   position: absolute; right: 18px; bottom: 16px; border-radius: 50%;
   padding: 10px; color: white; background: #0a2718aa; border: 1px solid #ffffff80;
   backdrop-filter: blur(8px); z-index: 2;
 }
-.park .scene button { right: 7%; }
-.scene button:hover { background: #083c27; }
+.scene button:hover, .portal-film button:hover { background: #083c27; }
 .sunlight { position: absolute; inset: 0; background: radial-gradient(ellipse at 76% 8%,#ffec9b99,transparent 38%); mix-blend-mode: screen; }
 .scene i { position: absolute; top: -10%; width: 13px; height: 8px; border-radius: 100% 0; background: linear-gradient(40deg,#729a31,#f7e790); }
 @keyframes glide { to { transform: scale(1.09) translateX(-1%); } }
@@ -176,16 +172,12 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   .home { min-height: calc(100svh - var(--header)); display: flex; flex-direction: column; justify-content: space-evenly; }
   .welcome { grid-template-columns: 44% 56%; }
   .welcome::before { width: 17vw; height: 9vw; }
-  .park { box-shadow: 0 12px 30px #19432220; }
   .symbol svg { width: max(40px,3.25vw); height: auto; }
   .symbol::before { width: 70%; height: 70%; }
   .choice li svg { width: 1.25em; height: auto; }
   .action { border-radius: .6em; }
 }
 @media (max-width: 740px) {
-  .park { position: relative; }
-  .park .scene { inset: 0; transform: none; }
-  .park .scene button { right: 10px; bottom: 10px; }
 }
 .choice { box-shadow: 0 6px 24px #2449250a; }
 .choice:nth-child(2) { background: linear-gradient(125deg,#eff8da,#d5ebbd); }
@@ -254,7 +246,6 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
 }
 @media (min-width: 1000px) and (min-aspect-ratio: 5/3) {
   .home { padding: 2vh 0 1.2vh; }
-  .park { aspect-ratio: auto; height: clamp(16vw,35vh,20vw); }
   .home h2 { font-size: 2.2vw; margin: 1.6vh 0; }
   .choice { padding: 1.1vw 1.55vw; font-size: max(14px,1.1vw); }
   .choice h3 { font-size: 1.88vw; }
@@ -269,7 +260,30 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   .workspace .text-2xl { font-size: 1.65vw; }
   .report-page input, .report-page textarea, .report-page select { font-size: 1.05vw; }
   .report-page h2 { font-size: 1.4vw; }
-  .scene button { padding: .7vw; }
+  .scene button, .portal-film button { padding: .7vw; }
   .scene button svg { width: 1.1vw; height: auto; }
 }
 .choice-intro p { max-width: 28ch; }
+
+.portal-film {
+  position: relative;
+  aspect-ratio: 2.3;
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 36px);
+  background: #102a21;
+  box-shadow: 0 12px 32px #173c241f;
+}
+.portal-film :is(video, img) { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.portal-film button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+@media (min-aspect-ratio: 5/3) and (min-width: 1000px) {
+  .portal-film { aspect-ratio: 2.65; }
+}
+@media (max-width: 740px) {
+  .portal-film { aspect-ratio: 16/9; }
+  .portal-film button { bottom: 9px; right: 9px; }
+}
+@media (min-width: 1000px) and (min-aspect-ratio: 2/1) {
+  .portal-film { aspect-ratio: 3.05; }
+  .home { padding: 1vh 0; }
+  .home h2 { margin: 1.25vh 0; }
+}

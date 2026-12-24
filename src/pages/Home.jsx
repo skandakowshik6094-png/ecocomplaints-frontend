@@ -1,4 +1,4 @@
-import ParkScene from '../components/ParkScene';
+import PortalVideo from '../components/PortalVideo';
 import { Link } from 'react-router-dom';
 import { Camera, Check, Landmark, UserRound } from 'lucide-react';
 
@@ -28,7 +28,7 @@ export default function Home() {
           <h1>A cleaner environment<br />starts with you.</h1>
           <p>Report environmental issues, track progress and help build a healthier community.</p>
         </div>
-        <div className="park"><ParkScene /></div>
+        <PortalVideo />
       </section>
       <h2>How would you like to continue?</h2>
       <div className="choices">
