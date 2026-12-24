@@ -18,7 +18,7 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <Navbar />
-        <div className='bg-gray-50 min-h-screen pb-10'>
+        <div className='portal'>
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/login' element={<Login />} />

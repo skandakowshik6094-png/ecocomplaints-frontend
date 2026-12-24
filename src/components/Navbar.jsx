@@ -11,47 +11,14 @@ const Navbar = () => {
   };
 
   return (
-    <nav className='bg-white shadow-md px-6 py-3 flex justify-between items-center sticky top-0 z-50'>
-      <Link to='/' className='flex items-center gap-2'>
-        <span className='text-3xl'>🌿</span>
-        <div>
-          <span className='text-xl font-bold text-green-700'>Eco</span>
-          <span className='text-xl font-bold text-gray-700'>Complaints</span>
-        </div>
-      </Link>
-
-      <div className='flex gap-4 items-center'>
-        {user ? (
+    <nav className="site-nav">
+      <Link to="/" className="brand"><img width="36" height="36" src="/leaf.svg" alt="" />EcoComplaints</Link>
+      <div className="nav-actions">
+        {user ? <button onClick={handleLogout}>Logout</button> : (
           <>
-            <button
-              onClick={handleLogout}
-              className='bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold transition-all'
-            >
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link
-              to='/login'
-              className='text-green-700 font-semibold hover:text-green-900 text-sm'
-            >
-              Citizen Login
-            </Link>
-
-            <Link
-              to='/authority-login'
-              className='text-blue-700 font-semibold hover:text-blue-900 text-sm'
-            >
-              Authority Login
-            </Link>
-
-            <Link
-              to='/register'
-              className='bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold transition-all'
-            >
-              Register
-            </Link>
+            <Link to="/login">Citizen Login</Link>
+            <Link to="/authority-login">Authority Login</Link>
+            <Link to="/register">Register</Link>
           </>
         )}
       </div>
