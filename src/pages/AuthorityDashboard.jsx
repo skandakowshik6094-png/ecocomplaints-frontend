@@ -1,6 +1,7 @@
+import ComplaintPhoto from '../components/ComplaintPhoto';
 import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
@@ -28,7 +29,9 @@ const AuthorityDashboard = () => {
   const [deadlines, setDeadlines] = useState({});
   const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [params, setParams] = useSearchParams();
+  const activeTab = params.get('tab') === 'complaints' ? 'complaints' : 'dashboard';
+  const setActiveTab = tab => setParams(tab === 'complaints' ? { tab } : {});
 
   useEffect(() => {
     Promise.all([
@@ -795,11 +798,7 @@ const AuthorityDashboard = () => {
                       {/* Photo */}
                       {c.photo && (
                         <div className='px-5 pb-3'>
-                          <img
-                            src={c.photo}
-                            alt='complaint'
-                            className='w-full h-48 object-cover rounded-xl border border-gray-100'
-                          />
+                          <ComplaintPhoto src={c.photo} title={c.title} />
                         </div>
                       )}
 

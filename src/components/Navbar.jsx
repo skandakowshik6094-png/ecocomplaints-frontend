@@ -15,7 +15,7 @@ const Navbar = () => {
       <Link to="/" className="brand"><img width="36" height="36" src="/leaf.svg" alt="" />EcoComplaints</Link>
       <div className="nav-actions">
         {user ? <>
-          <Link to={user.role === 'authority' ? '/authority' : '/dashboard'}>Dashboard</Link>
+          <Link onClick={() => window.scrollTo(0, 0)} to={user.role === 'authority' ? '/authority' : '/dashboard'}>Dashboard</Link>
           <button onClick={handleLogout}>Logout</button>
         </> : (
           <>

@@ -1,6 +1,7 @@
+import ComplaintPhoto from '../components/ComplaintPhoto';
 import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import {
@@ -98,7 +99,9 @@ const ReReportButton = ({ complaint, onReReport }) => {
 const UserDashboard = () => {
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [params, setParams] = useSearchParams();
+  const activeTab = params.get('tab') === 'complaints' ? 'complaints' : 'dashboard';
+  const setActiveTab = tab => setParams(tab === 'complaints' ? { tab } : {});
   const { user } = useAuth();
 
   useEffect(() => {
@@ -301,7 +304,7 @@ const UserDashboard = () => {
                     {/* Photo */}
                     {c.photo && (
                       <div className='px-5 pb-3'>
-                        <img src={c.photo} alt='complaint' className='w-full h-48 object-cover rounded-xl border border-gray-100' />
+                        <ComplaintPhoto src={c.photo} title={c.title} />
                       </div>
                     )}
 

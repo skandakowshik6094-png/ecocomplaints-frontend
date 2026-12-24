@@ -1,3 +1,4 @@
+import registrationErrors from '../registration';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -11,16 +12,29 @@ const Register = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  const [touched, setTouched] = useState({});
+  const errors = registrationErrors(form);
+  const fieldProps = key => ({
+    id: key, name: key, value: form[key], required: true,
+    'aria-invalid': Boolean(touched[key] && errors[key]),
+    'aria-describedby': key + '-hint',
+    onBlur: () => setTouched(prev => ({ ...prev, [key]: true })),
+    onChange: e => {
+      setError('');
+      setForm({ ...form, [key]: e.target.value });
+    },
+  });
+  const hint = (key, help = '') => {
+    const message = touched[key] && errors[key];
+    return <p id={key + '-hint'} aria-live="polite" className={message ? 'mt-1 text-sm text-red-700' : 'mt-1 text-sm text-gray-600'}>{message || help}</p>;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
-    if (!emailRegex.test(form.email)) {
-      setError('Please enter a valid email address');
-      return;
-    }
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
-    if (!passwordRegex.test(form.password)) {
-      setError('Password must be at least 8 characters long and contain at least one uppercase letter, one number, and one special character');
+    const first = Object.keys(errors)[0];
+    if (first) {
+      setTouched({ name: true, email: true, phone: true, password: true });
+      e.currentTarget.elements.namedItem(first).focus();
       return;
     }
     setLoading(true);
@@ -102,11 +116,11 @@ const Register = () => {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
+            <form noValidate onSubmit={handleSubmit} className='flex flex-col gap-5'>
 
               {/* Full Name */}
               <div className='relative'>
-                <label className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
+                <label htmlFor='name' className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
                   Full Name
                 </label>
                 <div className='relative'>
@@ -114,14 +128,14 @@ const Register = () => {
                   <input
                     className='w-full border border-gray-200 pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all bg-gray-50 focus:bg-white'
                     type='text' placeholder='Enter your full name'
-                    value={form.name}
-                    onChange={e => setForm({...form, name: e.target.value})} required />
+                    {...fieldProps('name')} />
                 </div>
+                {hint('name')}
               </div>
 
               {/* Email */}
               <div>
-                <label className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
+                <label htmlFor='email' className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
                   Email Address
                 </label>
                 <div className='relative'>
@@ -129,14 +143,14 @@ const Register = () => {
                   <input
                     className='w-full border border-gray-200 pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all bg-gray-50 focus:bg-white'
                     type='email' placeholder='Enter your email'
-                    value={form.email}
-                    onChange={e => setForm({...form, email: e.target.value})} required />
+                    {...fieldProps('email')} />
                 </div>
+                {hint('email')}
               </div>
 
               {/* Phone */}
               <div>
-                <label className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
+                <label htmlFor='phone' className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
                   Phone Number
                 </label>
                 <div className='relative'>
@@ -144,14 +158,14 @@ const Register = () => {
                   <input
                     className='w-full border border-gray-200 pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all bg-gray-50 focus:bg-white'
                     type='tel' placeholder='Enter your phone number'
-                    value={form.phone}
-                    onChange={e => setForm({...form, phone: e.target.value})} required />
+                    {...fieldProps('phone')} inputMode='numeric' />
                 </div>
+                {hint('phone', '10 digits starting with 6, 7, 8 or 9.')}
               </div>
 
               {/* Password */}
               <div>
-                <label className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
+                <label htmlFor='password' className='text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 block'>
                   Password
                 </label>
                 <div className='relative'>
@@ -160,22 +174,22 @@ const Register = () => {
                     className='w-full border border-gray-200 pl-10 pr-12 py-3 rounded-xl focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-100 transition-all bg-gray-50 focus:bg-white'
                     type={showPassword ? 'text' : 'password'}
                     placeholder='Min 8 characters'
-                    value={form.password}
-                    onChange={e => setForm({...form, password: e.target.value})} required />
+                    {...fieldProps('password')} />
                   <button type='button'
                     onClick={() => setShowPassword(!showPassword)}
                     className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-sm'>
                     {showPassword ? '🙈 Hide' : '👁️ Show'}
                   </button>
                 </div>
+                {hint('password', 'At least 8 characters with an uppercase letter, a number and a special character.')}
                 {/* Password strength bar */}
                 {form.password && (() => {
                   const score = (() => {
                     let s = 0;
-                    if (form.password.length >= 8) s++;
+                    if (Array.from(form.password).length >= 8) s++;
                     if (/[A-Z]/.test(form.password)) s++;
                     if (/\d/.test(form.password)) s++;
-                    if (/[!@#$%^&*(),.?":{}|<>]/.test(form.password)) s++;
+                    if (/[\p{P}\p{S}]/u.test(form.password)) s++;
                     return s;
                   })();
                   return (
