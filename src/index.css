@@ -30,13 +30,13 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
 .brand { gap: 7px; font-size: 25px; font-weight: 800; letter-spacing: -.04em; }
 .nav-actions { gap: 26px; font-weight: 600; font-size: 15px; }
 .nav-actions a:hover, .signup a:hover { color: #547929; }
-.nav-actions :last-child {
+.nav-actions > :last-child {
   border: 1.5px solid var(--forest);
   padding: 6px 20px;
   border-radius: 8px;
   transition: .2s;
 }
-.nav-actions :last-child:hover { color: white; background: var(--forest); }
+.nav-actions > :last-child:hover { color: white; background: var(--forest); }
 .home { width: var(--width); margin: auto; padding: clamp(20px,3.5vh,46px) 0 24px; }
 .welcome { display: grid; grid-template-columns: 43% 57%; align-items: center; position: relative; }
 .welcome::before {
@@ -114,7 +114,7 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   .brand { font-size: 22px; }
   .brand img { width: 29px; }
   .nav-actions { font-size: 14px; gap: 18px; }
-  .nav-actions :last-child { padding: 4px 12px; }
+  .nav-actions > :last-child { padding: 4px 12px; }
   .home { max-width: 620px; }
   .welcome, .choices { grid-template-columns: 1fr; gap: 16px; }
   .welcome::before { display: none; }
@@ -286,4 +286,31 @@ body { background: var(--paper); color: var(--ink); font-family: "Outfit Variabl
   .portal-film { aspect-ratio: 3.05; }
   .home { padding: 1vh 0; }
   .home h2 { margin: 1.25vh 0; }
+}
+.profile-preview, .profile-trigger {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  background: #e3efcf;
+  color: var(--forest);
+  border: 2px solid #9bb98b;
+  width: 40px;
+  height: 40px;
+}
+.profile-preview { width: 80px; height: 80px; flex: none; }
+.profile-trigger:hover, .profile-preview:hover { box-shadow: 0 0 0 4px #bedda566; }
+:is(.profile-trigger,.profile-preview) img { width: 100%; height: 100%; border-radius: 50%; }
+:is(.profile-trigger,.profile-preview) .lucide-camera {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  padding: 3px;
+  color: white;
+  background: var(--forest);
+  border-radius: 50%;
+}
+@media (max-width: 740px) {
+  .profile-trigger { width: 33px; height: 33px; }
+  .site-nav:has(.profile-trigger) { padding-block: 6px; }
 }

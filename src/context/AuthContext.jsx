@@ -11,13 +11,19 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
+  const updatePhoto = photo => {
+    const updated = { ...user, photo };
+    localStorage.setItem('user', JSON.stringify(updated));
+    setUser(updated);
+  };
+
   const logout = () => {
     localStorage.clear();
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, updatePhoto }}>
       {children}
     </AuthContext.Provider>
   );

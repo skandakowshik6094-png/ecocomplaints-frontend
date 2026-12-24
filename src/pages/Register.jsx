@@ -1,3 +1,4 @@
+import { PhotoPicker } from '../components/ProfilePhoto';
 import registrationErrors from '../registration';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
@@ -6,6 +7,8 @@ import api from '../api/axios';
 
 const Register = () => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
+  const [photo, setPhoto] = useState('');
+  const [preparing, setPreparing] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -31,6 +34,7 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (preparing || loading) return;
     const first = Object.keys(errors)[0];
     if (first) {
       setTouched({ name: true, email: true, phone: true, password: true });
@@ -39,7 +43,7 @@ const Register = () => {
     }
     setLoading(true);
     try {
-      const { data } = await api.post('/auth/register', form);
+      const { data } = await api.post('/auth/register', { ...form, photo });
       login(data.user, data.token);
       navigate('/dashboard');
     } catch (err) {
@@ -117,6 +121,11 @@ const Register = () => {
             )}
 
             <form noValidate onSubmit={handleSubmit} className='flex flex-col gap-5'>
+
+              <div>
+                <p className="text-sm font-semibold mb-2">Profile photo <span className="font-normal text-gray-500">(optional)</span></p>
+                <PhotoPicker photo={photo} onChange={setPhoto} busy={preparing} setBusy={setPreparing} disabled={loading} />
+              </div>
 
               {/* Full Name */}
               <div className='relative'>
@@ -224,7 +233,7 @@ const Register = () => {
               {/* Submit Button */}
               <button
                 className='w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold transition-all shadow-md hover:shadow-lg disabled:opacity-60 text-sm tracking-wide'
-                disabled={loading}>
+                disabled={loading || preparing}>
                 {loading ? (
                   <span className='flex items-center justify-center gap-2'>
                     <span className='animate-spin'>⏳</span> Creating Account...
