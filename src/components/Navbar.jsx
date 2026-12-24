@@ -14,7 +14,10 @@ const Navbar = () => {
     <nav className="site-nav">
       <Link to="/" className="brand"><img width="36" height="36" src="/leaf.svg" alt="" />EcoComplaints</Link>
       <div className="nav-actions">
-        {user ? <button onClick={handleLogout}>Logout</button> : (
+        {user ? <>
+          <Link to={user.role === 'authority' ? '/authority' : '/dashboard'}>Dashboard</Link>
+          <button onClick={handleLogout}>Logout</button>
+        </> : (
           <>
             <Link to="/login">Citizen Login</Link>
             <Link to="/authority-login">Authority Login</Link>

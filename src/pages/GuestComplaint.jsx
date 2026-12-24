@@ -84,12 +84,12 @@ const GuestComplaint = () => {
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-green-50 to-emerald-50 py-8 px-4'>
-      <div className='max-w-2xl mx-auto'>
+      <div className='report-page mx-auto'>
 
         {/* Header */}
-        <div className='mb-6'>
+        <div className='page-heading mb-6'>
           <Link to='/' className='text-green-600 text-sm hover:underline'>← Back to Home</Link>
-          <h1 className='text-3xl font-bold text-gray-800 mt-2'>📸 Quick Complaint</h1>
+          <h1 className='text-3xl font-bold text-gray-800 mt-2'>Quick Report</h1>
           <p className='text-gray-500 mt-1'>No account needed — submit directly!</p>
         </div>
 

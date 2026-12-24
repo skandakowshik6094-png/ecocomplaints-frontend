@@ -45,10 +45,10 @@ const SubmitComplaint = () => {
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-green-50 to-emerald-50 py-8 px-4'>
-      <div className='max-w-2xl mx-auto'>
+      <div className='report-page mx-auto'>
 
         {/* Header */}
-        <div className='mb-6'>
+        <div className='page-heading mb-6'>
           <Link to='/dashboard' className='text-green-600 text-sm hover:underline'>
             ← Back to Dashboard
           </Link>

@@ -69,10 +69,10 @@ const ManageWorkers = () => {
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50'>
-      <div className='max-w-4xl mx-auto px-4 py-8'>
+      <div className='workspace workers'>
 
         {/* Header */}
-        <div className='flex justify-between items-center mb-6'>
+        <div className='page-heading mb-6 flex justify-between items-center'>
           <div>
             <Link to='/authority' className='text-blue-600 text-sm hover:underline'>
               ← Back to Dashboard

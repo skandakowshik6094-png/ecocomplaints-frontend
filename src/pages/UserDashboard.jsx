@@ -1,3 +1,4 @@
+import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -18,8 +19,8 @@ const categoryIcons = {
   garbage: '🗑️', pollution: '🏭', water: '💧', noise: '🔊', other: '⚠️'
 };
 
-const COLORS = ['#f59e0b', '#3b82f6', '#10b981'];
-const CAT_COLORS = ['#6366f1', '#f43f5e', '#06b6d4', '#f97316', '#8b5cf6'];
+const statusColors = { Pending: '#eba636', 'In Progress': '#467cc0', Resolved: '#17835d' };
+const CAT_COLORS = ['#136449', '#84ac55', '#4099a4', '#e6ac4a', '#7567ad'];
 
 // ✅ ReReport Button
 const ReReportButton = ({ complaint, onReReport }) => {
@@ -145,56 +146,19 @@ const UserDashboard = () => {
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-green-50 to-emerald-50'>
-      <div className='max-w-6xl mx-auto px-4 py-8'>
+      <div className='workspace'>
 
-        {/* Header */}
-        <div className='mb-6'>
-          <h1 className='text-3xl font-bold text-gray-800'>👋 Hello, {user?.name}!</h1>
-          <p className='text-gray-500 mt-1'>Welcome to your environment complaint dashboard</p>
-        </div>
+        <DashboardHero name={user?.name} />
 
-        {/* Tabs */}
-        <div className='bg-white rounded-2xl p-2 shadow-sm mb-6 flex gap-2'>
-          {[
-            { id: 'dashboard', icon: '📊', label: 'Dashboard' },
-            { id: 'complaints', icon: '📋', label: 'My Complaints' },
-          ].map(tab => (
-            <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
-                activeTab === tab.id ? 'bg-green-600 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-50'
-              }`}>
-              {tab.icon} {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* DASHBOARD TAB */}
+        <DashboardTabs active={activeTab} select={setActiveTab} />
         {activeTab === 'dashboard' && (
-          <div>
-            {/* Stats */}
-            <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6'>
-              {[
-                { label: 'Total', count: complaints.length, color: 'border-gray-400', text: 'text-gray-600', icon: '📋' },
-                { label: 'Pending', count: counts.pending, color: 'border-yellow-400', text: 'text-yellow-600', icon: '⏳' },
-                { label: 'In Progress', count: counts.inProgress, color: 'border-blue-400', text: 'text-blue-600', icon: '🔄' },
-                { label: 'Resolved', count: counts.resolved, color: 'border-green-400', text: 'text-green-600', icon: '✅' },
-              ].map(s => (
-                <div key={s.label} className={`bg-white rounded-2xl p-5 shadow-sm border-l-4 ${s.color}`}>
-                  <div className='flex justify-between items-start'>
-                    <div>
-                      <p className={`text-3xl font-bold ${s.text}`}>{s.count}</p>
-                      <p className='text-gray-500 text-sm mt-1'>{s.label}</p>
-                    </div>
-                    <span className='text-2xl'>{s.icon}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="analytics">
+            <DashboardStats counts={counts} total={complaints.length} />
 
             {/* Charts Row 1 */}
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6'>
               <div className='bg-white rounded-2xl shadow-sm p-6'>
-                <h3 className='text-lg font-bold text-gray-700 mb-4'>📊 Complaint Status</h3>
+                <h3 className='text-lg font-bold text-gray-700 mb-4'>Complaint Status</h3>
                 {pieData.length === 0 ? (
                   <div className='h-48 flex items-center justify-center text-gray-400'>
                     <div className='text-center'><div className='text-4xl mb-2'>📭</div><p>No complaints yet</p></div>
@@ -205,7 +169,7 @@ const UserDashboard = () => {
                       <PieChart>
                         <Pie data={pieData} cx='50%' cy='50%' innerRadius={60} outerRadius={90} paddingAngle={5} dataKey='value'>
                           {pieData.map((entry, index) => (
-                            <Cell key={index} fill={COLORS[index % COLORS.length]} />
+                            <Cell key={index} fill={statusColors[entry.name]} />
                           ))}
                         </Pie>
                         <Tooltip />
@@ -214,7 +178,7 @@ const UserDashboard = () => {
                     <div className='flex justify-center gap-4 mt-2'>
                       {pieData.map((entry, i) => (
                         <div key={i} className='flex items-center gap-1'>
-                          <div className='w-3 h-3 rounded-full' style={{ backgroundColor: COLORS[i] }}></div>
+                          <div className='w-3 h-3 rounded-full' style={{ backgroundColor: statusColors[entry.name] }}></div>
                           <span className='text-xs text-gray-500'>{entry.name} ({entry.value})</span>
                         </div>
                       ))}
@@ -224,7 +188,7 @@ const UserDashboard = () => {
               </div>
 
               <div className='bg-white rounded-2xl shadow-sm p-6'>
-                <h3 className='text-lg font-bold text-gray-700 mb-4'>🗂️ Complaints by Category</h3>
+                <h3 className='text-lg font-bold text-gray-700 mb-4'>Complaints by Category</h3>
                 {categoryData.length === 0 ? (
                   <div className='h-48 flex items-center justify-center text-gray-400'>
                     <div className='text-center'><div className='text-4xl mb-2'>📭</div><p>No complaints yet</p></div>
@@ -249,7 +213,7 @@ const UserDashboard = () => {
 
             {/* Line Chart */}
             <div className='bg-white rounded-2xl shadow-sm p-6 mb-6'>
-              <h3 className='text-lg font-bold text-gray-700 mb-4'>📈 Monthly Complaint Trend</h3>
+              <h3 className='text-lg font-bold text-gray-700 mb-4'>Monthly Complaint Trend</h3>
               {monthlyData().length === 0 ? (
                 <div className='h-48 flex items-center justify-center text-gray-400'>
                   <div className='text-center'><div className='text-4xl mb-2'>📭</div><p>No data yet</p></div>
@@ -269,7 +233,7 @@ const UserDashboard = () => {
 
             {/* Resolution Rate */}
             <div className='bg-white rounded-2xl shadow-sm p-6'>
-              <h3 className='text-lg font-bold text-gray-700 mb-4'>🎯 Resolution Rate</h3>
+              <h3 className='text-lg font-bold text-gray-700 mb-4'>Resolution Rate</h3>
               <div className='flex items-center gap-4'>
                 <div className='flex-1'>
                   <div className='flex justify-between text-sm mb-2'>

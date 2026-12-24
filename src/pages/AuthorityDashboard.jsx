@@ -1,3 +1,4 @@
+import { DashboardHero, DashboardTabs, DashboardStats } from '../components/Dashboard';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
@@ -17,8 +18,8 @@ const categoryIcons = {
   garbage: '🗑️', pollution: '🏭', water: '💧', noise: '🔊', other: '⚠️'
 };
 
-const STATUS_COLORS = ['#f59e0b', '#3b82f6', '#10b981'];
-const CAT_COLORS = ['#6366f1', '#f43f5e', '#06b6d4', '#f97316', '#8b5cf6'];
+const statusColors = { Pending: '#eba636', 'In Progress': '#467cc0', Resolved: '#17835d' };
+const CAT_COLORS = ['#136449', '#84ac55', '#4099a4', '#e6ac4a', '#7567ad'];
 
 const AuthorityDashboard = () => {
   const [complaints, setComplaints] = useState([]);
@@ -159,27 +160,9 @@ const AuthorityDashboard = () => {
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50'>
-      <div className='max-w-6xl mx-auto px-4 py-8'>
+      <div className='workspace'>
 
-        {/* Header */}
-        <div className='flex justify-between items-center mb-6'>
-          <div>
-            <h1 className='text-3xl font-bold text-gray-800'>
-              🏛️ Authority Dashboard
-            </h1>
-
-            <p className='text-gray-500 mt-1'>
-              Manage and resolve environment complaints
-            </p>
-          </div>
-
-          <Link
-            to='/manage-workers'
-            className='bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-blue-700 shadow-md flex items-center gap-2 text-sm'
-          >
-            👷 Manage Workers
-          </Link>
-        </div>
+        <DashboardHero authority />
 
         {/* Re-Reported Alert */}
         {counts.reReported > 0 && (
@@ -235,90 +218,10 @@ const AuthorityDashboard = () => {
           </div>
         )}
 
-        {/* Tabs */}
-        <div className='bg-white rounded-2xl p-2 shadow-sm mb-6 flex flex-col gap-2 w-fit'>
-          {[
-            { id: 'dashboard', icon: '📊', label: 'Dashboard' },
-            { id: 'complaints', icon: '📋', label: 'Complaints' },
-          ].map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`w-56 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
-                activeTab === tab.id
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-500 hover:bg-gray-50'
-              }`}
-            >
-              {tab.icon} {tab.label}
-
-              {tab.id === 'complaints' && counts.reReported > 0 && (
-                <span className='bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center'>
-                  {counts.reReported}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* DASHBOARD TAB */}
+        <DashboardTabs active={activeTab} select={setActiveTab} authority alerts={counts.reReported} />
         {activeTab === 'dashboard' && (
-          <div>
-
-            {/* Stats */}
-            <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6'>
-              {[
-                {
-                  label: 'Total',
-                  count: counts.all,
-                  color: 'border-gray-400',
-                  text: 'text-gray-600',
-                  icon: '📋'
-                },
-                {
-                  label: 'Pending',
-                  count: counts.pending,
-                  color: 'border-yellow-400',
-                  text: 'text-yellow-600',
-                  icon: '⏳'
-                },
-                {
-                  label: 'In Progress',
-                  count: counts.inProgress,
-                  color: 'border-blue-400',
-                  text: 'text-blue-600',
-                  icon: '🔄'
-                },
-                {
-                  label: 'Resolved',
-                  count: counts.resolved,
-                  color: 'border-green-400',
-                  text: 'text-green-600',
-                  icon: '✅'
-                },
-              ].map(s => (
-                <div
-                  key={s.label}
-                  className={`bg-white rounded-2xl p-5 shadow-sm border-l-4 ${s.color}`}
-                >
-                  <div className='flex justify-between items-start'>
-                    <div>
-                      <p className={`text-3xl font-bold ${s.text}`}>
-                        {s.count}
-                      </p>
-
-                      <p className='text-gray-500 text-sm mt-1'>
-                        {s.label}
-                      </p>
-                    </div>
-
-                    <span className='text-2xl'>
-                      {s.icon}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="analytics">
+            <DashboardStats counts={counts} total={complaints.length} />
 
             {/* Extra Stats */}
             <div className='grid grid-cols-2 gap-4 mb-6'>
@@ -356,7 +259,7 @@ const AuthorityDashboard = () => {
 
               <div className='bg-white rounded-2xl shadow-sm p-6'>
                 <h3 className='text-lg font-bold text-gray-700 mb-4'>
-                  📊 Complaint Status Overview
+                  Complaint Status Overview
                 </h3>
 
                 {pieData.length === 0 ? (
@@ -382,7 +285,7 @@ const AuthorityDashboard = () => {
                           {pieData.map((entry, index) => (
                             <Cell
                               key={index}
-                              fill={STATUS_COLORS[index % STATUS_COLORS.length]}
+                              fill={statusColors[entry.name]}
                             />
                           ))}
                         </Pie>
@@ -400,7 +303,7 @@ const AuthorityDashboard = () => {
                           <div
                             className='w-3 h-3 rounded-full'
                             style={{
-                              backgroundColor: STATUS_COLORS[i]
+                              backgroundColor: statusColors[entry.name]
                             }}
                           ></div>
 
@@ -416,7 +319,7 @@ const AuthorityDashboard = () => {
 
               <div className='bg-white rounded-2xl shadow-sm p-6'>
                 <h3 className='text-lg font-bold text-gray-700 mb-4'>
-                  🗂️ Complaints by Category
+                  Complaints by Category
                 </h3>
 
                 {categoryData.length === 0 ? (
@@ -475,7 +378,7 @@ const AuthorityDashboard = () => {
 
               <div className='bg-white rounded-2xl shadow-sm p-6'>
                 <h3 className='text-lg font-bold text-gray-700 mb-4'>
-                  📈 Monthly Complaint Trend
+                  Monthly Complaint Trend
                 </h3>
 
                 {monthlyData().length === 0 ? (
@@ -591,7 +494,7 @@ const AuthorityDashboard = () => {
 
               <div className='bg-white rounded-2xl shadow-sm p-6'>
                 <h3 className='text-lg font-bold text-gray-700 mb-4'>
-                  🎯 Resolution Rate
+                  Resolution Rate
                 </h3>
 
                 {[
